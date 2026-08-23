@@ -1,0 +1,15 @@
+# Core
+torch>=2.0
+torchvision>=0.15
+numpy
+pyyaml
+pillow
+
+# Text encoder (CLIP) — needed for precompute.py and generate.py --prompt
+transformers>=4.30
+
+# Only needed by precompute.py to read Oxford imagelabels.mat
+scipy
+
+# Interactive demo (scripts/app_gradio.py)
+gradio>=4.0

@@ -1,0 +1,16 @@
+# data + training artifacts (regenerate with precompute.py / train.py)
+data/
+outputs/
+*.pt
+*.tgz
+*.mat
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# os
+.DS_Store

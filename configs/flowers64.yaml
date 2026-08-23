@@ -1,0 +1,26 @@
+# Config for text-to-image GAN on Oxford-102 Flowers at 64x64.
+
+# --- data ---
+data_dir: data/flowers        # must contain images.pt and embeddings.pt
+out_dir: outputs/flowers64    # samples + checkpoints written here
+
+# --- model ---
+z_dim: 100          # noise dimension
+text_dim: 512       # CLIP ViT-B/32 text embedding size (do not change)
+text_proj: 128      # compressed conditioning dimension
+ngf: 64             # generator feature width
+ndf: 64             # discriminator feature width
+
+# --- optimisation (DCGAN defaults, work well for GAN-CLS) ---
+lr: 0.0002
+beta1: 0.5
+batch_size: 64
+epochs: 200
+num_workers: 2
+seed: 42
+
+# --- logging / sampling ---
+log_every: 100
+ckpt_every: 20
+sample_n: 16
+sample_nrow: 4
