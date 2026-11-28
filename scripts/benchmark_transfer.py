@@ -1,5 +1,9 @@
 """
-Measure the training-time benefit of transfer learning, honestly.
+Measure the speed-up from CACHING frozen-CLIP caption embeddings.
+
+NOTE: this does NOT measure training time to reach a quality level. It only
+measures per-step time saved by encoding captions once instead of every step.
+The transfer-learning time-to-quality experiment is scripts/transfer_experiment.py.
 
 The repo uses a FROZEN, PRETRAINED CLIP text encoder and PRECOMPUTES the
 caption embeddings once. The alternative is to run a text encoder on every
@@ -76,6 +80,7 @@ def time_live_clip_path(steps: int, bs: int, device: str) -> float:
         toks = tok(caps, padding=True, return_tensors="pt").to(device)
         with torch.no_grad():
             emb = clip.get_text_features(**toks)
+            emb = emb / emb.norm(dim=-1, keepdim=True)   # same L2-normalisation as training
         z = torch.randn(bs, 100, device=device)
         fake = G(z, emb)
         optD.zero_grad()
@@ -107,7 +112,7 @@ def main():
         print(f"live-CLIP (no transfer): {live:.2f}s  "
               f"({1000 * live / args.steps:.1f} ms/step)")
         reduction = 100 * (1 - cached / live)
-        print(f"\n==> transfer learning reduces per-step time by {reduction:.0f}%")
+        print(f"\n==> caching CLIP embeddings reduces per-step time by {reduction:.0f}%")
     else:
         print("(run with --compare_live_clip on Colab to get the % reduction)")
 
