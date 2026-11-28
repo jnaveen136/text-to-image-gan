@@ -39,6 +39,7 @@ def encode_texts(
     device: str = "cpu",
     batch_size: int = 256,
     normalize: bool = True,
+    verbose: bool = False,
 ) -> torch.Tensor:
     """
     Encode a list of captions into a (len(texts), 512) float tensor.
@@ -50,14 +51,23 @@ def encode_texts(
         normalize: L2-normalise embeddings (recommended, stabilises training).
     """
     model, tokenizer = _load_clip(device)
-    out = []
-    for i in range(0, len(texts), batch_size):
-        chunk = texts[i : i + batch_size]
+    # Encode in order of token length so each batch needs almost no padding
+    # (identical embeddings, several times faster on CPU), then restore order.
+    lengths = [len(ids) for ids in tokenizer(list(texts), truncation=True)["input_ids"]]
+    order = sorted(range(len(texts)), key=lambda i: lengths[i])
+    out = torch.empty(len(texts), EMBED_DIM)
+    for i in range(0, len(order), batch_size):
+        idx = order[i : i + batch_size]
         tokens = tokenizer(
-            chunk, padding=True, truncation=True, return_tensors="pt"
+            [texts[j] for j in idx], padding=True, truncation=True, return_tensors="pt"
         ).to(device)
         feats = model.get_text_features(**tokens)  # (B, 512)
+        if not torch.is_tensor(feats):  # newer transformers return a ModelOutput
+            te = getattr(feats, "text_embeds", None)
+            feats = te if te is not None else feats.pooler_output
         if normalize:
             feats = feats / feats.norm(dim=-1, keepdim=True).clamp_min(1e-8)
-        out.append(feats.cpu())
-    return torch.cat(out, dim=0)
+        out[idx] = feats.float().cpu()
+        if verbose and (i // batch_size) % 20 == 0:
+            print(f"  encoded {min(i + batch_size, len(texts))}/{len(texts)}", flush=True)
+    return out
