@@ -8,11 +8,15 @@ import torch
 import torchvision.utils as vutils
 
 
-def set_seed(seed: int = 42) -> None:
+def set_seed(seed: int = 42, deterministic: bool = True) -> None:
+    """Seed python, numpy and torch (CPU + CUDA); optionally make cuDNN deterministic."""
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
     torch.cuda.manual_seed_all(seed)
+    if deterministic:
+        torch.backends.cudnn.deterministic = True
+        torch.backends.cudnn.benchmark = False
 
 
 def denorm(x: torch.Tensor) -> torch.Tensor:
@@ -32,7 +36,9 @@ def save_checkpoint(state: dict, path: str) -> None:
 
 
 def load_checkpoint(path: str, map_location="cpu") -> dict:
-    return torch.load(path, map_location=map_location)
+    # Our checkpoints hold only tensors + a plain config dict, so the safe
+    # weights_only loader (default since torch 2.6) works; be explicit about it.
+    return torch.load(path, map_location=map_location, weights_only=True)
 
 
 def count_params(module: torch.nn.Module) -> int:

@@ -14,3 +14,8 @@ venv/
 
 # os
 .DS_Store
+
+# personal study notes (not part of the project)
+study-notes/
+
+# logs of local runs live in logs/ (committed); fid cache is regenerated

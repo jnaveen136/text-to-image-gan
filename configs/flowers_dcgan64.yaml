@@ -1,0 +1,22 @@
+# Baseline: the ORIGINAL single-stage 64x64 GAN-CLS model, same data/split.
+data_dir: data/flowers
+out_dir: outputs/dcgan64_source
+arch: dcgan64
+split: source_train
+eval_split: source_test
+z_dim: 100
+text_dim: 512
+text_proj: 128
+ngf: 64
+ndf: 64
+lr_g: 0.0002
+lr_d: 0.0002
+beta1: 0.5
+batch_size: 64
+epochs: 15
+seed: 0
+label_smooth: 0.9
+spectral_norm: false
+gan_int: 1.0
+eval_every: 5
+log_every: 200
