@@ -2,7 +2,7 @@
 Gradio demo: type a prompt, get generated flower images, in a browser.
 
 Run locally or in Colab:
-    python scripts/app_gradio.py --checkpoint outputs/flowers64/checkpoints/gan_epoch_199.pt
+    python scripts/app_gradio.py --checkpoint outputs/stage2_source/checkpoints/last.pt
 
 In Colab, add `--share` to get a public link you can put on your resume/README
 (works even though the notebook itself isn't public).
@@ -16,7 +16,7 @@ import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from src.generate import build_generator_from_ckpt
+from src.generate import build_sampler_from_ckpt
 from src.utils import denorm, load_checkpoint
 
 
@@ -33,8 +33,7 @@ def main():
     device = "cuda" if torch.cuda.is_available() else "cpu"
     print(f"Loading checkpoint on {device}...")
     ckpt = load_checkpoint(args.checkpoint, map_location=device)
-    G = build_generator_from_ckpt(ckpt, device)
-    z_dim = ckpt["cfg"]["z_dim"]
+    sample_fn, z_dim = build_sampler_from_ckpt(ckpt, device)
 
     # Lazy import: only needed once the user actually clicks "Generate"
     from src.text_encoder import encode_texts
@@ -47,7 +46,7 @@ def main():
         text = encode_texts([prompt], device=device).expand(int(n_images), -1)
         z = torch.randn(int(n_images), z_dim, device=device)
         with torch.no_grad():
-            imgs = G(z, text)
+            imgs = sample_fn(z, text)
         grid = vutils.make_grid(denorm(imgs.cpu()), nrow=min(int(n_images), 4), padding=4)
         arr = (grid.permute(1, 2, 0).numpy() * 255).astype(np.uint8)
         return arr
@@ -65,8 +64,8 @@ def main():
         outputs=gr.Image(label="Generated"),
         title="Text-to-Image GAN — Flower Generator",
         description=(
-            "Conditional GAN (GAN-CLS) trained on Oxford-102 Flowers, "
-            "conditioned on a frozen CLIP text encoder. Type a description "
+            "Two-stage conditional GAN (GAN-CLS + StackGAN-style refiner) trained on "
+            "Oxford-102 Flowers, conditioned on a frozen CLIP text encoder. Type a description "
             "and generate matching flower images."
         ),
         examples=[
