@@ -121,7 +121,11 @@ What these numbers say, read honestly:
   - With **9 or more** new tasks, the amortised saving passes 60 %:
     `1 − (1071/N + 31)/383 ≥ 0.6` when `N ≥ 9`.
 - **Scratch never catches up in 3× the budget.** One long scratch run (seed 0,
-  360 epochs) reached LONG_SCRATCH_SUMMARY.
+  360 epochs, 1,206 s of training, 3× the budget)
+  reached a best FID of **174.4** (epoch 340) and finished at 175.9. That is
+  still worse than the pretrained model *before* any fine-tuning (149.2), and
+  only level with 10 epochs of fine-tuning (≈ 175 after 31 s). Scratch's improvement was
+  flattening out (FID 180 at epoch 220, 174–176 over epochs 340–360).
 
 ### 3. 64×64: Stage-II refiner vs upsampled Stage-I vs single-stage DCGAN
 

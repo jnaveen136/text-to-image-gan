@@ -1,0 +1,2 @@
+[stage2] device=cpu train=source_train (5452 imgs) eval=source_test (1358 imgs) 64px
+  G params 1,177,955 | D params 857,728

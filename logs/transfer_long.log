@@ -20,3 +20,5 @@
   [eval] ep 300 t=1001s FID 179.44 KID 0.11815 div 0.5058 (real 0.6842)
   [eval] ep 320 t=1067s FID 184.16 KID 0.12196 div 0.5203 (real 0.6842)
   [eval] ep 340 t=1138s FID 174.43 KID 0.11114 div 0.5061 (real 0.6842)
+  [eval] ep 360 t=1206s FID 175.91 KID 0.11207 div 0.4889 (real 0.6842)
+Training complete (1206s of training). Outputs in outputs/transfer_long/scratch_s0
