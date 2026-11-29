@@ -122,6 +122,10 @@ def main():
     ap.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2])
     ap.add_argument("--conditions", nargs="+", default=list(CONDITIONS))
     ap.add_argument("--summarise_only", action="store_true")
+    ap.add_argument("--skip_done", action="store_true",
+                    help="skip runs whose metrics.csv already reached the final epoch (resume)")
+    ap.add_argument("--no_summary", action="store_true",
+                    help="only train (e.g. a single long scratch run in its own --out_root)")
     args = ap.parse_args()
     out_root = Path(args.out_root)
 
@@ -134,8 +138,16 @@ def main():
                            out_dir=str(out_root / f"{c}_s{s}"),
                            init_from=None if c == "scratch" else args.source_ckpt,
                            freeze_d=args.freeze_d if c == "freezed" else 0)
+                done = Path(cfg["out_dir"]) / "metrics.csv"
+                if args.skip_done and done.exists() and \
+                        any(int(r["epoch"]) == args.epochs for r in read_metrics(done)):
+                    print(f"\n===== {c} seed {s}: already complete, skipped =====")
+                    continue
                 print(f"\n===== {c} seed {s} =====")
                 train(cfg)
+
+    if args.no_summary:
+        return
 
     summary = {k: summarise(out_root, Path(args.source_metrics), args.seeds, k) for k in ("fid", "kid")}
     (out_root / "summary.json").write_text(json.dumps(summary, indent=2))

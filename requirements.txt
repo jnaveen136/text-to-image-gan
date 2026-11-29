@@ -2,14 +2,19 @@
 torch>=2.0
 torchvision>=0.15
 numpy
+scipy            # FID helpers, Oxford .mat labels
 pyyaml
 pillow
+pandas           # reading the Hugging Face caption parquet
+pyarrow
+matplotlib       # result plots / figures
 
-# Text encoder (CLIP) — needed for precompute.py and generate.py --prompt
-transformers>=4.30
+# Text encoder (frozen CLIP) + dataset download
+transformers>=4.30,<5
+huggingface_hub
 
-# Only needed by precompute.py to read Oxford imagelabels.mat
-scipy
+# Evaluation: Inception-v3 weights used for FID / KID
+pytorch-fid
 
 # Interactive demo (scripts/app_gradio.py)
 gradio>=4.0
