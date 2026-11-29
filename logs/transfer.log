@@ -95,3 +95,31 @@ Training complete (372s of training). Outputs in outputs/transfer/scratch_s1
   [eval] ep 10 t=30s FID 168.43 KID 0.10261 div 0.6236 (real 0.6842)
   [eval] ep 20 t=60s FID 170.65 KID 0.11092 div 0.5904 (real 0.6842)
   [eval] ep 30 t=89s FID 165.78 KID 0.09985 div 0.5893 (real 0.6842)
+  [eval] ep 40 t=119s FID 160.39 KID 0.09438 div 0.5713 (real 0.6842)
+  [eval] ep 50 t=149s FID 163.82 KID 0.09711 div 0.5827 (real 0.6842)
+  [eval] ep 60 t=181s FID 156.84 KID 0.09095 div 0.5566 (real 0.6842)
+  [eval] ep 70 t=211s FID 156.79 KID 0.09088 div 0.5362 (real 0.6842)
+  [eval] ep 80 t=241s FID 151.62 KID 0.07993 div 0.5519 (real 0.6842)
+  [eval] ep 90 t=272s FID 158.16 KID 0.08887 div 0.5293 (real 0.6842)
+  [eval] ep 100 t=304s FID 160.32 KID 0.09081 div 0.5323 (real 0.6842)
+  [eval] ep 110 t=336s FID 162.99 KID 0.09275 div 0.5237 (real 0.6842)
+  [eval] ep 120 t=367s FID 155.71 KID 0.085 div 0.5282 (real 0.6842)
+Training complete (367s of training). Outputs in outputs/transfer/finetune_s1
+
+===== freezed seed 1 =====
+[stage1] device=cpu train=target_train (1104 imgs) eval=target_test (275 imgs) 32px
+  initialised G and D from outputs/stage1_source/checkpoints/last.pt
+  FreezeD: first 2 D blocks frozen
+  G params 1,658,880 | D params 827,776
+  [eval] ep 0 t=0s FID 149.23 KID 0.07855 div 0.647 (real 0.6842)
+  [eval] ep 10 t=25s FID 173.89 KID 0.11474 div 0.589 (real 0.6842)
+  [eval] ep 20 t=51s FID 175.86 KID 0.11409 div 0.5496 (real 0.6842)
+  [eval] ep 30 t=77s FID 176.35 KID 0.11869 div 0.529 (real 0.6842)
+  [eval] ep 40 t=102s FID 188.02 KID 0.12569 div 0.5178 (real 0.6842)
+  [eval] ep 50 t=127s FID 193.08 KID 0.13591 div 0.5129 (real 0.6842)
+  [eval] ep 60 t=153s FID 180.83 KID 0.12033 div 0.5015 (real 0.6842)
+  [eval] ep 70 t=177s FID 191.1 KID 0.13393 div 0.4774 (real 0.6842)
+  [eval] ep 80 t=202s FID 176.89 KID 0.1163 div 0.4869 (real 0.6842)
+  [eval] ep 90 t=228s FID 181.79 KID 0.12111 div 0.4989 (real 0.6842)
+  [eval] ep 100 t=255s FID 193.35 KID 0.13466 div 0.496 (real 0.6842)
+  [eval] ep 110 t=281s FID 187.01 KID 0.12946 div 0.4884 (real 0.6842)
