@@ -5,3 +5,6 @@ ep 001 step 000000 | D 1.542 (real 0.96 wrong 0.63 fake 0.54) | G 7.237
 ep 003 step 000200 | D 1.499 (real 0.40 wrong 1.41 fake 0.79) | G 21.210
 ep 005 step 000400 | D 0.680 (real 0.45 wrong 0.23 fake 0.23) | G 8.703
   [eval] ep 5 t=388s FID 369.01 KID 0.38403 div 0.055 (real 0.7171)  <-- MODE COLLAPSE ALARM (diversity < 30% of real)
+ep 008 step 000600 | D 0.486 (real 0.43 wrong 0.03 fake 0.09) | G 8.990
+ep 010 step 000800 | D 0.864 (real 0.85 wrong 0.02 fake 0.02) | G 4.906
+  [eval] ep 10 t=776s FID 348.84 KID 0.33904 div 0.2989 (real 0.7171)
