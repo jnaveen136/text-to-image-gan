@@ -83,3 +83,11 @@ Training complete (312s of training). Outputs in outputs/transfer/freezed_s0
   [eval] ep 80 t=247s FID 226.84 KID 0.17559 div 0.5506 (real 0.6842)
   [eval] ep 90 t=277s FID 219.22 KID 0.16378 div 0.5867 (real 0.6842)
   [eval] ep 100 t=309s FID 223.46 KID 0.16584 div 0.6135 (real 0.6842)
+  [eval] ep 110 t=342s FID 215.76 KID 0.1645 div 0.5854 (real 0.6842)
+  [eval] ep 120 t=372s FID 197.98 KID 0.13528 div 0.6064 (real 0.6842)
+Training complete (372s of training). Outputs in outputs/transfer/scratch_s1
+
+===== finetune seed 1 =====
+[stage1] device=cpu train=target_train (1104 imgs) eval=target_test (275 imgs) 32px
+  initialised G and D from outputs/stage1_source/checkpoints/last.pt
+  G params 1,658,880 | D params 827,776
