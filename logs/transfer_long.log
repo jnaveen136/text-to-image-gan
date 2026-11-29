@@ -1,0 +1,21 @@
+
+===== scratch seed 0 =====
+[stage1] device=cpu train=target_train (1104 imgs) eval=target_test (275 imgs) 32px
+  G params 1,658,880 | D params 827,776
+  [eval] ep 0 t=0s FID 523.56 KID 0.61068 div 0.0049 (real 0.6842)
+  [eval] ep 20 t=68s FID 331.11 KID 0.30549 div 0.3773 (real 0.6842)
+  [eval] ep 40 t=136s FID 305.11 KID 0.25595 div 0.4494 (real 0.6842)
+  [eval] ep 60 t=203s FID 243.84 KID 0.18756 div 0.5335 (real 0.6842)
+  [eval] ep 80 t=275s FID 218.95 KID 0.16531 div 0.5811 (real 0.6842)
+  [eval] ep 100 t=345s FID 222.66 KID 0.17694 div 0.6027 (real 0.6842)
+  [eval] ep 120 t=417s FID 209.32 KID 0.15671 div 0.582 (real 0.6842)
+  [eval] ep 140 t=485s FID 206.09 KID 0.1569 div 0.5765 (real 0.6842)
+  [eval] ep 160 t=554s FID 195.8 KID 0.13653 div 0.5994 (real 0.6842)
+  [eval] ep 180 t=618s FID 191.12 KID 0.13134 div 0.6065 (real 0.6842)
+  [eval] ep 200 t=683s FID 185.77 KID 0.1224 div 0.5791 (real 0.6842)
+  [eval] ep 220 t=746s FID 180.45 KID 0.11689 div 0.5659 (real 0.6842)
+  [eval] ep 240 t=809s FID 181.56 KID 0.12224 div 0.5447 (real 0.6842)
+  [eval] ep 260 t=872s FID 181.11 KID 0.12012 div 0.5369 (real 0.6842)
+  [eval] ep 280 t=936s FID 179.24 KID 0.11926 div 0.5459 (real 0.6842)
+  [eval] ep 300 t=1001s FID 179.44 KID 0.11815 div 0.5058 (real 0.6842)
+  [eval] ep 320 t=1067s FID 184.16 KID 0.12196 div 0.5203 (real 0.6842)

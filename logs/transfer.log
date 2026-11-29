@@ -123,3 +123,155 @@ Training complete (367s of training). Outputs in outputs/transfer/finetune_s1
   [eval] ep 90 t=228s FID 181.79 KID 0.12111 div 0.4989 (real 0.6842)
   [eval] ep 100 t=255s FID 193.35 KID 0.13466 div 0.496 (real 0.6842)
   [eval] ep 110 t=281s FID 187.01 KID 0.12946 div 0.4884 (real 0.6842)
+  [eval] ep 120 t=307s FID 187.14 KID 0.12907 div 0.4737 (real 0.6842)
+Training complete (307s of training). Outputs in outputs/transfer/freezed_s1
+
+===== scratch seed 2 =====
+[stage1] device=cpu train=target_train (1104 imgs) eval=target_test (275 imgs) 32px
+  G params 1,658,880 | D params 827,776
+  [eval] ep 0 t=0s FID 522.57 KID 0.60952 div 0.0048 (real 0.6842)
+  [eval] ep 10 t=33s FID 384.43 KID 0.37166 div 0.2138 (real 0.6842)
+  [eval] ep 20 t=65s FID 327.91 KID 0.30596 div 0.3066 (real 0.6842)
+  [eval] ep 30 t=99s FID 309.6 KID 0.28079 div 0.3376 (real 0.6842)
+  [eval] ep 40 t=130s FID 316.62 KID 0.28236 div 0.3738 (real 0.6842)
+  [eval] ep 50 t=162s FID 282.09 KID 0.25093 div 0.436 (real 0.6842)
+  [eval] ep 60 t=194s FID 257.92 KID 0.21752 div 0.4568 (real 0.6842)
+  [eval] ep 70 t=226s FID 250.64 KID 0.19622 div 0.5083 (real 0.6842)
+  [eval] ep 80 t=256s FID 231.47 KID 0.18487 div 0.5276 (real 0.6842)
+  [eval] ep 90 t=288s FID 219.01 KID 0.1646 div 0.5295 (real 0.6842)
+  [eval] ep 100 t=318s FID 213.66 KID 0.1592 div 0.5597 (real 0.6842)
+  [eval] ep 110 t=351s FID 192.4 KID 0.13818 div 0.5634 (real 0.6842)
+  [eval] ep 120 t=382s FID 208.52 KID 0.16063 div 0.5909 (real 0.6842)
+Training complete (382s of training). Outputs in outputs/transfer/scratch_s2
+
+===== finetune seed 2 =====
+[stage1] device=cpu train=target_train (1104 imgs) eval=target_test (275 imgs) 32px
+  initialised G and D from outputs/stage1_source/checkpoints/last.pt
+  G params 1,658,880 | D params 827,776
+  [eval] ep 0 t=0s FID 149.23 KID 0.07855 div 0.647 (real 0.6842)
+  [eval] ep 10 t=30s FID 161.92 KID 0.09674 div 0.615 (real 0.6842)
+  [eval] ep 20 t=62s FID 168.87 KID 0.10364 div 0.5897 (real 0.6842)
+  [eval] ep 30 t=94s FID 165.84 KID 0.10203 div 0.5982 (real 0.6842)
+  [eval] ep 40 t=124s FID 159.57 KID 0.09162 div 0.5882 (real 0.6842)
+  [eval] ep 50 t=155s FID 165.51 KID 0.09794 div 0.5674 (real 0.6842)
+  [eval] ep 60 t=187s FID 158.27 KID 0.08987 div 0.5642 (real 0.6842)
+  [eval] ep 70 t=219s FID 159.77 KID 0.09135 div 0.567 (real 0.6842)
+  [eval] ep 80 t=251s FID 152.03 KID 0.0822 div 0.5546 (real 0.6842)
+  [eval] ep 90 t=285s FID 153.66 KID 0.08552 div 0.5386 (real 0.6842)
+  [eval] ep 100 t=318s FID 163.45 KID 0.09698 div 0.5252 (real 0.6842)
+  [eval] ep 110 t=352s FID 157.0 KID 0.08616 div 0.5299 (real 0.6842)
+  [eval] ep 120 t=388s FID 154.46 KID 0.08367 div 0.5415 (real 0.6842)
+Training complete (388s of training). Outputs in outputs/transfer/finetune_s2
+
+===== freezed seed 2 =====
+[stage1] device=cpu train=target_train (1104 imgs) eval=target_test (275 imgs) 32px
+  initialised G and D from outputs/stage1_source/checkpoints/last.pt
+  FreezeD: first 2 D blocks frozen
+  G params 1,658,880 | D params 827,776
+  [eval] ep 0 t=0s FID 149.23 KID 0.07855 div 0.647 (real 0.6842)
+  [eval] ep 10 t=26s FID 182.12 KID 0.12061 div 0.5726 (real 0.6842)
+  [eval] ep 20 t=52s FID 176.28 KID 0.11371 div 0.5498 (real 0.6842)
+  [eval] ep 30 t=77s FID 186.22 KID 0.12792 div 0.5338 (real 0.6842)
+  [eval] ep 40 t=104s FID 188.73 KID 0.12955 div 0.5242 (real 0.6842)
+  [eval] ep 50 t=131s FID 185.31 KID 0.12305 div 0.5044 (real 0.6842)
+  [eval] ep 60 t=158s FID 185.05 KID 0.12651 div 0.4968 (real 0.6842)
+  [eval] ep 70 t=184s FID 189.14 KID 0.13064 div 0.4802 (real 0.6842)
+  [eval] ep 80 t=210s FID 187.35 KID 0.12948 div 0.4831 (real 0.6842)
+  [eval] ep 90 t=236s FID 182.88 KID 0.1214 div 0.48 (real 0.6842)
+  [eval] ep 100 t=262s FID 188.1 KID 0.13113 div 0.4656 (real 0.6842)
+  [eval] ep 110 t=288s FID 186.39 KID 0.12407 div 0.4782 (real 0.6842)
+  [eval] ep 120 t=313s FID 181.53 KID 0.11945 div 0.4789 (real 0.6842)
+Training complete (313s of training). Outputs in outputs/transfer/freezed_s2
+{
+  "scratch_best_fid": [
+    199.9,
+    7.04,
+    3
+  ],
+  "scratch_seconds": [
+    382.77,
+    31.73,
+    3
+  ],
+  "scratch_epoch": [
+    116.67,
+    4.71,
+    3
+  ],
+  "scratch_final": [
+    205.27,
+    5.17,
+    3
+  ],
+  "finetune_best_fid": [
+    152.42,
+    0.86,
+    3
+  ],
+  "finetune_final": [
+    156.3,
+    1.8,
+    3
+  ],
+  "finetune_seconds": [
+    31.03,
+    1.75,
+    3
+  ],
+  "finetune_epoch": [
+    10.0,
+    0.0,
+    3
+  ],
+  "finetune_epoch0_fid": [
+    149.23,
+    0.0,
+    3
+  ],
+  "finetune_saving_pct": [
+    91.83,
+    0.31,
+    3
+  ],
+  "finetune_saving_incl_pretrain_pct": [
+    -189.73,
+    22.75,
+    3
+  ],
+  "freezed_best_fid": [
+    175.28,
+    1.02,
+    3
+  ],
+  "freezed_final": [
+    185.32,
+    2.68,
+    3
+  ],
+  "freezed_seconds": [
+    25.83,
+    0.78,
+    3
+  ],
+  "freezed_epoch": [
+    10.0,
+    0.0,
+    3
+  ],
+  "freezed_epoch0_fid": [
+    149.23,
+    0.0,
+    3
+  ],
+  "freezed_saving_pct": [
+    93.2,
+    0.45,
+    3
+  ],
+  "freezed_saving_incl_pretrain_pct": [
+    -188.4,
+    22.96,
+    3
+  ]
+}
+saved plot assets/transfer_fid_curves.png
