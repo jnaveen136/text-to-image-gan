@@ -1,6 +1,9 @@
 # data + training artifacts (regenerate with precompute.py / train.py)
 data/
-outputs/
+outputs/**
+!outputs/**/
+!outputs/**/metrics.csv
+!outputs/transfer/summary.json
 *.pt
 *.tgz
 *.mat
