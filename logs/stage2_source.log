@@ -2,3 +2,6 @@
   G params 1,177,955 | D params 857,728
   [eval] ep 0 t=0s FID 453.87 KID 0.5253 div 0.0003 (real 0.7171)
 ep 001 step 000000 | D 1.380 (real 0.69 wrong 0.70 fake 0.69) | G 1.370
+ep 003 step 000200 | D 1.376 (real 0.78 wrong 0.60 fake 0.60) | G 1.605
+ep 005 step 000400 | D 1.364 (real 0.75 wrong 0.59 fake 0.63) | G 1.566
+  [eval] ep 5 t=641s FID 197.05 KID 0.16736 div 0.4533 (real 0.7171)
