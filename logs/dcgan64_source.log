@@ -8,3 +8,7 @@ ep 005 step 000400 | D 0.680 (real 0.45 wrong 0.23 fake 0.23) | G 8.703
 ep 008 step 000600 | D 0.486 (real 0.43 wrong 0.03 fake 0.09) | G 8.990
 ep 010 step 000800 | D 0.864 (real 0.85 wrong 0.02 fake 0.02) | G 4.906
   [eval] ep 10 t=776s FID 348.84 KID 0.33904 div 0.2989 (real 0.7171)
+ep 012 step 001000 | D 0.912 (real 0.60 wrong 0.03 fake 0.59) | G 3.879
+ep 015 step 001200 | D 1.776 (real 0.41 wrong 0.21 fake 2.52) | G 8.298
+  [eval] ep 15 t=1149s FID 313.0 KID 0.33094 div 0.3966 (real 0.7171)
+Training complete (1149s of training). Outputs in outputs/dcgan64_source

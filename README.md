@@ -129,7 +129,68 @@ What these numbers say, read honestly:
 
 ### 3. 64×64: Stage-II refiner vs upsampled Stage-I vs single-stage DCGAN
 
-FINAL_EVAL_SECTION
+**Setup.** All three models are scored against the **same 1,358 held-out
+source images at 64×64**:
+- one sample per held-out image, generated from that image's own (held-out)
+  caption, with fixed noise;
+- Stage-I's 32×32 output is bilinearly upsampled to 64.
+
+The comparison therefore asks two questions:
+- does the Stage-II refiner add anything beyond upscaling?
+- how does the staged model compare with the original single-stage 64px
+  DCGAN?
+
+| model | training (CPU) | FID ↓ | KID ↓ | CLIP score ↑ | diversity (real = 0.72) |
+|---|---|---:|---:|---:|---:|
+| Stage-I, upsampled 32→64 | 60 ep, 1,071 s | **158.8** | **0.131** | **26.2** | **0.59** |
+| Stage-I + Stage-II refiner | + 15 ep, 1,851 s | 222.3 | 0.203 | 25.3 | 0.52 |
+| single-stage DCGAN-64 (original model) | 15 ep, 1,149 s | 313.0 | 0.331 | 22.6 | 0.40 |
+| *reference: real held-out images, own captions* | | | | *28.1* | |
+| *reference: real images, shuffled captions (chance)* | | | | *25.0* | |
+
+Results come from `results/final_eval.json`. The CLIP score is
+100 × cosine(CLIP image, CLIP caption).
+
+**The CLIP score is biased in our favour.** The generator is conditioned on the
+same CLIP family's text embeddings, so read it as a sanity check on text
+alignment, not as an independent judge.
+
+What these numbers say, read honestly:
+
+- **Staged (coarse-to-fine) training beat the single-stage 64px model at about
+  equal compute.**
+  - Stage-I had 1,071 s of training; DCGAN-64 had 1,149 s.
+  - FID was 159 vs 313.
+  - The single-stage model triggered the **mode-collapse alarm at epoch 5**:
+    diversity 0.055, under 30 % of real. It only partly recovered (0.40 at
+    epoch 15).
+  - The staged models never triggered the alarm.
+  - Caveat: one seed, and only short training.
+- **The Stage-II refiner did *not* help at this budget.**
+  - After 15 CPU epochs it scored *worse* than simply upsampling Stage-I:
+    FID 222 vs 159.
+  - Its FID also swung between checks: 197 at epoch 5, 301 at epoch 10, 222 at
+    epoch 15.
+  - Its samples keep Stage-I's colours and layout but add a green
+    grass-texture background and border artefacts. That is typical of a
+    refiner GAN that is still early in training.
+  - StackGAN trains Stage-II for hundreds of GPU epochs; this got 15 on a CPU.
+  - So the two-generator pipeline exists and runs end to end, but this repo
+    has **no evidence that the second stage improves quality**.
+- **Text alignment is real but weak.**
+  - Stage-I's CLIP score (26.2) is above the chance level for real images with
+    shuffled captions (25.0).
+  - It is below real images with their own captions (28.1).
+  - Visually, the colour words ("yellow", "lavender", "white", "pink") are
+    followed reliably; shape words ("trumpet shaped", "narrow petals") are
+    mostly not.
+
+| Stage-I (upsampled) | Stage-II | single-stage DCGAN-64 |
+|---|---|---|
+| ![](assets/prompts_stage1.png) | ![](assets/prompts_stage2.png) | ![](assets/prompts_dcgan64.png) |
+
+*Each row: a held-out real image, then 6 samples generated from that image's
+own held-out caption. The caption is printed above each row.*
 
 ---
 

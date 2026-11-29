@@ -47,7 +47,7 @@ def prompt_figure(fn, z_dim, ds, captions, gidx, dest, n_rows=5, n_cols=6, seed=
     import matplotlib.pyplot as plt
     g = torch.Generator().manual_seed(seed)
     rows = torch.linspace(0, ds.n - 1, n_rows + 2).long()[1:-1]
-    fig, axes = plt.subplots(n_rows, n_cols + 1, figsize=(1.45 * (n_cols + 1), 1.75 * n_rows))
+    fig, axes = plt.subplots(n_rows, n_cols + 1, figsize=(1.25 * (n_cols + 1), 1.45 * n_rows))
     for r, i in enumerate(rows):
         t = ds.embeddings[i, 0].expand(n_cols, -1)
         with torch.no_grad():
@@ -57,10 +57,11 @@ def prompt_figure(fn, z_dim, ds, captions, gidx, dest, n_rows=5, n_cols=6, seed=
         for c in range(n_cols):
             axes[r, c + 1].imshow(imgs[c].permute(1, 2, 0).numpy())
         cap = captions[int(gidx[i])][0]
-        axes[r, 1].set_title(textwrap.shorten(cap, 95), fontsize=6.5, loc="left")
+        axes[r, 1].set_title('"' + textwrap.shorten(cap, 110) + '"', fontsize=7, loc="left")
         for a in axes[r]:
             a.axis("off")
-    fig.tight_layout()
+    # no tight_layout: a long caption title would squeeze every image to a thumbnail
+    fig.subplots_adjust(left=0.01, right=0.99, top=0.95, bottom=0.01, wspace=0.06, hspace=0.32)
     dest.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(dest, dpi=140)
     plt.close(fig)
@@ -73,6 +74,7 @@ def main():
     ap.add_argument("--split", default="source_test")
     ap.add_argument("--n_per_image", type=int, default=1)
     ap.add_argument("--out", default="results/final_eval.json")
+    ap.add_argument("--figures_only", action="store_true", help="only redraw assets/prompts_*.png")
     args = ap.parse_args()
 
     set_seed(0)
@@ -86,6 +88,9 @@ def main():
         name, path = spec.split("=", 1)
         ck = load_checkpoint(path)
         fn, z_dim = build_sampler_from_ckpt(ck, "cpu")
+        if args.figures_only:
+            prompt_figure(fn, z_dim, ds, captions, ds.global_idx, Path(f"assets/prompts_{name}.png"))
+            continue
         fn64 = to64(fn)
         imgs, texts = generate_for_split(fn64, ds, z_dim, args.n_per_image)
         f = inception_feats(imgs)
@@ -97,6 +102,8 @@ def main():
         }
         print(name, res["models"][name], flush=True)
         prompt_figure(fn, z_dim, ds, captions, ds.global_idx, Path(f"assets/prompts_{name}.png"))
+    if args.figures_only:
+        return
     # reference: CLIP score of the REAL held-out images with their own captions
     res["real_clip_score"] = round(clip_score(ds.images, ds.embeddings[:, 0]), 2)
     # and with shuffled captions (chance level)
