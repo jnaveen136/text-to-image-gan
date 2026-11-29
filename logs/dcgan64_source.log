@@ -1,0 +1,2 @@
+[dcgan64] device=cpu train=source_train (5452 imgs) eval=source_test (1358 imgs) 64px
+  G params 4,690,944 | D params 3,159,936

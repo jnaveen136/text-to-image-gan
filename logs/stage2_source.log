@@ -8,3 +8,7 @@ ep 005 step 000400 | D 1.364 (real 0.75 wrong 0.59 fake 0.63) | G 1.566
 ep 008 step 000600 | D 1.352 (real 0.76 wrong 0.56 fake 0.61) | G 1.612
 ep 010 step 000800 | D 1.360 (real 0.79 wrong 0.55 fake 0.60) | G 1.750
   [eval] ep 10 t=1256s FID 301.08 KID 0.2983 div 0.4642 (real 0.7171)
+ep 012 step 001000 | D 1.362 (real 0.81 wrong 0.52 fake 0.59) | G 1.622
+ep 015 step 001200 | D 1.343 (real 0.76 wrong 0.55 fake 0.62) | G 1.572
+  [eval] ep 15 t=1851s FID 222.31 KID 0.2029 div 0.5183 (real 0.7171)
+Training complete (1851s of training). Outputs in outputs/stage2_source
