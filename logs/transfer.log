@@ -91,3 +91,7 @@ Training complete (372s of training). Outputs in outputs/transfer/scratch_s1
 [stage1] device=cpu train=target_train (1104 imgs) eval=target_test (275 imgs) 32px
   initialised G and D from outputs/stage1_source/checkpoints/last.pt
   G params 1,658,880 | D params 827,776
+  [eval] ep 0 t=0s FID 149.23 KID 0.07855 div 0.647 (real 0.6842)
+  [eval] ep 10 t=30s FID 168.43 KID 0.10261 div 0.6236 (real 0.6842)
+  [eval] ep 20 t=60s FID 170.65 KID 0.11092 div 0.5904 (real 0.6842)
+  [eval] ep 30 t=89s FID 165.78 KID 0.09985 div 0.5893 (real 0.6842)
