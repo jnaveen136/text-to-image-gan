@@ -1,0 +1,294 @@
+source_train : 5452 images
+source_test  : 1358 images
+target_train : 1104 images
+target_test  : 275 images
+
+[A] pretraining on source classes: Stage-I 20 ep, then Stage-II 6 ep
+  stage 1 epoch   1/20  D 1.106  G 4.170  t=7s
+  stage 1 epoch   2/20  D 0.804  G 3.449  t=15s
+  stage 1 epoch   3/20  D 0.930  G 3.104  t=22s
+  stage 1 epoch   4/20  D 1.059  G 2.184  t=28s
+  stage 1 epoch   5/20  D 1.074  G 2.589  t=34s
+  stage 1 epoch   6/20  D 1.094  G 2.406  t=41s
+  stage 1 epoch   7/20  D 1.022  G 2.351  t=48s
+  stage 1 epoch   8/20  D 1.160  G 2.397  t=55s
+  stage 1 epoch   9/20  D 1.068  G 2.241  t=62s
+  stage 1 epoch  10/20  D 0.933  G 2.190  t=69s
+  stage 1 epoch  11/20  D 0.997  G 2.268  t=77s
+  stage 1 epoch  12/20  D 1.050  G 1.833  t=84s
+  stage 1 epoch  13/20  D 1.245  G 1.728  t=91s
+  stage 1 epoch  14/20  D 1.098  G 2.423  t=97s
+  stage 1 epoch  15/20  D 1.139  G 1.395  t=104s
+  stage 1 epoch  16/20  D 1.120  G 1.854  t=112s
+  stage 1 epoch  17/20  D 1.239  G 1.887  t=119s
+  stage 1 epoch  18/20  D 1.168  G 1.634  t=127s
+  stage 1 epoch  19/20  D 1.058  G 2.669  t=133s
+  stage 1 epoch  20/20  D 1.013  G 2.474  t=141s
+  stage 2 epoch   1/6  D 1.376  G 0.803  t=22s
+  stage 2 epoch   2/6  D 1.375  G 0.827  t=44s
+  stage 2 epoch   3/6  D 1.366  G 0.806  t=66s
+  stage 2 epoch   4/6  D 1.371  G 0.798  t=88s
+  stage 2 epoch   5/6  D 1.365  G 0.797  t=111s
+  stage 2 epoch   6/6  D 1.358  G 0.837  t=135s
+    training seconds: {'stage1': 140.6, 'stage2': 134.6, 'total': 275.2}
+
+[B] held-out source evaluation (FID / diversity / CLIP score) ...
+    stage1_upsampled  {'fid': 187.13, 'diversity': 0.5836, 'collapse_alarm': False, 'clip_score': 23.06}
+    stage1+stage2     {'fid': 257.3, 'diversity': 0.6237, 'collapse_alarm': False, 'clip_score': 20.6}
+    real images CLIP score: own captions 27.46, shuffled captions 24.8
+
+[C] transfer to 1104 images of 20 unseen classes, 60 epochs each
+  -- scratch, seed 0
+  stage 1 epoch   1/60  D 1.293  G 4.774  t=1s
+  stage 1 epoch   2/60  D 1.197  G 5.203  t=3s
+  stage 1 epoch   3/60  D 1.153  G 5.319  t=4s
+  stage 1 epoch   4/60  D 1.092  G 5.572  t=5s
+  stage 1 epoch   5/60  D 1.076  G 4.791  t=6s
+  stage 1 epoch   6/60  D 1.109  G 3.247  t=7s
+  stage 1 epoch   7/60  D 0.913  G 4.215  t=8s
+  stage 1 epoch   8/60  D 0.826  G 3.743  t=10s
+  stage 1 epoch   9/60  D 0.775  G 3.406  t=11s
+  stage 1 epoch  10/60  D 0.801  G 2.752  t=12s
+  stage 1 epoch  11/60  D 0.975  G 3.330  t=13s
+  stage 1 epoch  12/60  D 0.998  G 3.181  t=14s
+  stage 1 epoch  13/60  D 1.187  G 2.821  t=16s
+  stage 1 epoch  14/60  D 1.112  G 2.507  t=17s
+  stage 1 epoch  15/60  D 1.157  G 2.335  t=18s  FID 292.43  div 0.4042
+  stage 1 epoch  16/60  D 0.935  G 3.078  t=19s
+  stage 1 epoch  17/60  D 0.944  G 2.388  t=21s
+  stage 1 epoch  18/60  D 0.839  G 3.050  t=22s
+  stage 1 epoch  19/60  D 0.977  G 3.288  t=23s
+  stage 1 epoch  20/60  D 0.969  G 2.701  t=25s
+  stage 1 epoch  21/60  D 1.138  G 2.494  t=26s
+  stage 1 epoch  22/60  D 1.095  G 2.157  t=27s
+  stage 1 epoch  23/60  D 1.216  G 2.289  t=28s
+  stage 1 epoch  24/60  D 0.979  G 2.870  t=30s
+  stage 1 epoch  25/60  D 0.933  G 2.658  t=31s
+  stage 1 epoch  26/60  D 1.006  G 2.467  t=33s
+  stage 1 epoch  27/60  D 1.113  G 1.900  t=34s
+  stage 1 epoch  28/60  D 0.918  G 2.238  t=35s
+  stage 1 epoch  29/60  D 0.912  G 2.665  t=36s
+  stage 1 epoch  30/60  D 1.079  G 2.130  t=37s  FID 244.61  div 0.4826
+  stage 1 epoch  31/60  D 0.929  G 2.506  t=39s
+  stage 1 epoch  32/60  D 0.983  G 2.209  t=40s
+  stage 1 epoch  33/60  D 0.949  G 2.067  t=42s
+  stage 1 epoch  34/60  D 0.897  G 3.070  t=43s
+  stage 1 epoch  35/60  D 1.072  G 2.322  t=45s
+  stage 1 epoch  36/60  D 0.989  G 2.719  t=46s
+  stage 1 epoch  37/60  D 0.995  G 2.363  t=48s
+  stage 1 epoch  38/60  D 0.902  G 3.253  t=49s
+  stage 1 epoch  39/60  D 0.963  G 2.066  t=50s
+  stage 1 epoch  40/60  D 1.086  G 2.563  t=52s
+  stage 1 epoch  41/60  D 1.158  G 1.665  t=53s
+  stage 1 epoch  42/60  D 1.067  G 2.047  t=55s
+  stage 1 epoch  43/60  D 1.084  G 2.255  t=56s
+  stage 1 epoch  44/60  D 1.071  G 2.491  t=58s
+  stage 1 epoch  45/60  D 0.967  G 2.089  t=59s  FID 222.14  div 0.4932
+  stage 1 epoch  46/60  D 1.008  G 2.381  t=60s
+  stage 1 epoch  47/60  D 1.200  G 1.603  t=62s
+  stage 1 epoch  48/60  D 1.070  G 1.819  t=63s
+  stage 1 epoch  49/60  D 1.001  G 2.446  t=64s
+  stage 1 epoch  50/60  D 1.075  G 2.149  t=66s
+  stage 1 epoch  51/60  D 0.987  G 2.699  t=67s
+  stage 1 epoch  52/60  D 0.986  G 2.258  t=68s
+  stage 1 epoch  53/60  D 1.127  G 1.949  t=70s
+  stage 1 epoch  54/60  D 0.990  G 2.573  t=71s
+  stage 1 epoch  55/60  D 1.065  G 2.242  t=72s
+  stage 1 epoch  56/60  D 0.972  G 2.668  t=74s
+  stage 1 epoch  57/60  D 1.204  G 1.827  t=76s
+  stage 1 epoch  58/60  D 0.982  G 2.157  t=77s
+  stage 1 epoch  59/60  D 0.940  G 3.023  t=79s
+  stage 1 epoch  60/60  D 0.926  G 3.017  t=80s  FID 218.77  div 0.5062
+  -- finetune, seed 0
+  stage 1 epoch   1/60  D 1.152  G 1.612  t=1s
+  stage 1 epoch   2/60  D 1.171  G 1.685  t=3s
+  stage 1 epoch   3/60  D 1.177  G 1.578  t=4s
+  stage 1 epoch   4/60  D 1.116  G 1.649  t=6s
+  stage 1 epoch   5/60  D 1.172  G 1.802  t=7s
+  stage 1 epoch   6/60  D 1.068  G 1.900  t=8s
+  stage 1 epoch   7/60  D 1.142  G 1.987  t=10s
+  stage 1 epoch   8/60  D 1.065  G 2.318  t=11s
+  stage 1 epoch   9/60  D 1.086  G 1.751  t=12s
+  stage 1 epoch  10/60  D 1.075  G 1.976  t=14s
+  stage 1 epoch  11/60  D 1.197  G 2.065  t=15s
+  stage 1 epoch  12/60  D 1.067  G 1.891  t=16s
+  stage 1 epoch  13/60  D 1.065  G 2.012  t=17s
+  stage 1 epoch  14/60  D 1.124  G 2.192  t=19s
+  stage 1 epoch  15/60  D 1.090  G 1.645  t=20s  FID 225.46  div 0.5009
+  stage 1 epoch  16/60  D 1.047  G 2.128  t=21s
+  stage 1 epoch  17/60  D 1.087  G 1.799  t=23s
+  stage 1 epoch  18/60  D 1.012  G 2.485  t=24s
+  stage 1 epoch  19/60  D 1.142  G 1.977  t=26s
+  stage 1 epoch  20/60  D 0.940  G 2.624  t=27s
+  stage 1 epoch  21/60  D 1.118  G 2.529  t=28s
+  stage 1 epoch  22/60  D 1.045  G 1.555  t=30s
+  stage 1 epoch  23/60  D 1.131  G 1.658  t=31s
+  stage 1 epoch  24/60  D 1.084  G 1.735  t=32s
+  stage 1 epoch  25/60  D 0.905  G 2.037  t=34s
+  stage 1 epoch  26/60  D 1.121  G 2.702  t=35s
+  stage 1 epoch  27/60  D 1.077  G 1.819  t=36s
+  stage 1 epoch  28/60  D 1.033  G 1.599  t=38s
+  stage 1 epoch  29/60  D 0.976  G 1.925  t=39s
+  stage 1 epoch  30/60  D 0.979  G 2.192  t=40s  FID 215.84  div 0.5506
+  stage 1 epoch  31/60  D 1.089  G 1.825  t=42s
+  stage 1 epoch  32/60  D 1.063  G 2.051  t=43s
+  stage 1 epoch  33/60  D 0.951  G 2.311  t=45s
+  stage 1 epoch  34/60  D 0.921  G 2.563  t=46s
+  stage 1 epoch  35/60  D 1.156  G 1.699  t=47s
+  stage 1 epoch  36/60  D 0.978  G 2.108  t=49s
+  stage 1 epoch  37/60  D 0.996  G 2.464  t=50s
+  stage 1 epoch  38/60  D 1.032  G 1.507  t=51s
+  stage 1 epoch  39/60  D 0.954  G 1.874  t=52s
+  stage 1 epoch  40/60  D 1.063  G 2.094  t=54s
+  stage 1 epoch  41/60  D 0.954  G 2.168  t=55s
+  stage 1 epoch  42/60  D 0.895  G 2.476  t=56s
+  stage 1 epoch  43/60  D 0.971  G 1.769  t=58s
+  stage 1 epoch  44/60  D 1.129  G 1.707  t=59s
+  stage 1 epoch  45/60  D 0.960  G 1.648  t=60s  FID 213.26  div 0.5254
+  stage 1 epoch  46/60  D 0.885  G 2.400  t=61s
+  stage 1 epoch  47/60  D 1.088  G 1.865  t=62s
+  stage 1 epoch  48/60  D 1.006  G 2.010  t=63s
+  stage 1 epoch  49/60  D 0.918  G 2.289  t=65s
+  stage 1 epoch  50/60  D 0.902  G 2.372  t=66s
+  stage 1 epoch  51/60  D 0.923  G 2.247  t=67s
+  stage 1 epoch  52/60  D 0.971  G 1.431  t=68s
+  stage 1 epoch  53/60  D 0.915  G 2.023  t=70s
+  stage 1 epoch  54/60  D 0.916  G 3.159  t=71s
+  stage 1 epoch  55/60  D 1.027  G 1.451  t=72s
+  stage 1 epoch  56/60  D 0.899  G 2.446  t=74s
+  stage 1 epoch  57/60  D 1.008  G 2.116  t=75s
+  stage 1 epoch  58/60  D 0.949  G 2.461  t=76s
+  stage 1 epoch  59/60  D 0.964  G 1.666  t=77s
+  stage 1 epoch  60/60  D 0.878  G 2.225  t=79s  FID 205.78  div 0.5534
+  -- scratch, seed 1
+  stage 1 epoch   1/60  D 1.421  G 3.458  t=1s
+  stage 1 epoch   2/60  D 1.188  G 4.981  t=2s
+  stage 1 epoch   3/60  D 1.164  G 5.250  t=4s
+  stage 1 epoch   4/60  D 1.194  G 3.924  t=5s
+  stage 1 epoch   5/60  D 1.197  G 3.008  t=6s
+  stage 1 epoch   6/60  D 0.996  G 4.017  t=7s
+  stage 1 epoch   7/60  D 0.935  G 3.971  t=8s
+  stage 1 epoch   8/60  D 0.926  G 3.691  t=9s
+  stage 1 epoch   9/60  D 0.831  G 3.020  t=11s
+  stage 1 epoch  10/60  D 0.880  G 3.031  t=12s
+  stage 1 epoch  11/60  D 0.948  G 3.764  t=13s
+  stage 1 epoch  12/60  D 1.237  G 2.603  t=14s
+  stage 1 epoch  13/60  D 1.203  G 2.844  t=16s
+  stage 1 epoch  14/60  D 1.114  G 2.326  t=17s
+  stage 1 epoch  15/60  D 0.998  G 2.845  t=18s  FID 312.16  div 0.4719
+  stage 1 epoch  16/60  D 1.049  G 2.761  t=20s
+  stage 1 epoch  17/60  D 1.003  G 2.575  t=21s
+  stage 1 epoch  18/60  D 0.890  G 2.770  t=22s
+  stage 1 epoch  19/60  D 0.829  G 2.996  t=23s
+  stage 1 epoch  20/60  D 0.856  G 3.232  t=24s
+  stage 1 epoch  21/60  D 1.175  G 2.178  t=25s
+  stage 1 epoch  22/60  D 1.057  G 2.653  t=27s
+  stage 1 epoch  23/60  D 1.012  G 2.297  t=28s
+  stage 1 epoch  24/60  D 0.963  G 2.469  t=29s
+  stage 1 epoch  25/60  D 1.090  G 3.017  t=30s
+  stage 1 epoch  26/60  D 1.023  G 3.316  t=32s
+  stage 1 epoch  27/60  D 1.130  G 2.632  t=33s
+  stage 1 epoch  28/60  D 1.158  G 1.762  t=34s
+  stage 1 epoch  29/60  D 1.105  G 2.124  t=35s
+  stage 1 epoch  30/60  D 0.998  G 2.299  t=36s  FID 266.19  div 0.4711
+  stage 1 epoch  31/60  D 1.058  G 2.234  t=38s
+  stage 1 epoch  32/60  D 1.126  G 2.246  t=39s
+  stage 1 epoch  33/60  D 1.162  G 2.487  t=41s
+  stage 1 epoch  34/60  D 1.065  G 2.490  t=42s
+  stage 1 epoch  35/60  D 1.053  G 2.857  t=43s
+  stage 1 epoch  36/60  D 0.930  G 2.038  t=44s
+  stage 1 epoch  37/60  D 0.981  G 1.942  t=46s
+  stage 1 epoch  38/60  D 1.054  G 2.617  t=47s
+  stage 1 epoch  39/60  D 0.944  G 2.149  t=48s
+  stage 1 epoch  40/60  D 1.031  G 1.858  t=49s
+  stage 1 epoch  41/60  D 0.920  G 2.613  t=51s
+  stage 1 epoch  42/60  D 1.106  G 1.740  t=52s
+  stage 1 epoch  43/60  D 0.991  G 2.232  t=53s
+  stage 1 epoch  44/60  D 0.916  G 2.623  t=55s
+  stage 1 epoch  45/60  D 0.994  G 2.330  t=56s  FID 218.1  div 0.4929
+  stage 1 epoch  46/60  D 1.101  G 1.494  t=58s
+  stage 1 epoch  47/60  D 1.036  G 2.187  t=59s
+  stage 1 epoch  48/60  D 1.136  G 2.324  t=60s
+  stage 1 epoch  49/60  D 1.078  G 1.912  t=62s
+  stage 1 epoch  50/60  D 1.088  G 1.580  t=63s
+  stage 1 epoch  51/60  D 1.099  G 1.803  t=64s
+  stage 1 epoch  52/60  D 1.175  G 1.291  t=65s
+  stage 1 epoch  53/60  D 1.157  G 1.656  t=67s
+  stage 1 epoch  54/60  D 0.992  G 2.320  t=68s
+  stage 1 epoch  55/60  D 0.953  G 2.331  t=69s
+  stage 1 epoch  56/60  D 1.056  G 2.077  t=70s
+  stage 1 epoch  57/60  D 1.049  G 2.322  t=72s
+  stage 1 epoch  58/60  D 0.994  G 2.039  t=73s
+  stage 1 epoch  59/60  D 1.169  G 1.614  t=75s
+  stage 1 epoch  60/60  D 0.970  G 3.431  t=76s  FID 243.44  div 0.5261
+  -- finetune, seed 1
+  stage 1 epoch   1/60  D 1.028  G 2.112  t=1s
+  stage 1 epoch   2/60  D 1.258  G 1.911  t=3s
+  stage 1 epoch   3/60  D 1.086  G 1.832  t=4s
+  stage 1 epoch   4/60  D 1.048  G 1.925  t=5s
+  stage 1 epoch   5/60  D 1.178  G 1.423  t=7s
+  stage 1 epoch   6/60  D 1.164  G 1.802  t=8s
+  stage 1 epoch   7/60  D 1.059  G 2.328  t=10s
+  stage 1 epoch   8/60  D 1.182  G 1.939  t=11s
+  stage 1 epoch   9/60  D 1.115  G 1.981  t=12s
+  stage 1 epoch  10/60  D 1.073  G 2.016  t=14s
+  stage 1 epoch  11/60  D 0.995  G 2.127  t=15s
+  stage 1 epoch  12/60  D 1.107  G 1.765  t=16s
+  stage 1 epoch  13/60  D 0.981  G 2.017  t=18s
+  stage 1 epoch  14/60  D 0.995  G 1.606  t=19s
+  stage 1 epoch  15/60  D 1.063  G 1.643  t=20s  FID 209.48  div 0.4919
+  stage 1 epoch  16/60  D 1.022  G 2.450  t=22s
+  stage 1 epoch  17/60  D 1.132  G 1.980  t=23s
+  stage 1 epoch  18/60  D 0.978  G 2.031  t=24s
+  stage 1 epoch  19/60  D 1.027  G 1.708  t=26s
+  stage 1 epoch  20/60  D 0.925  G 2.461  t=27s
+  stage 1 epoch  21/60  D 1.093  G 2.050  t=28s
+  stage 1 epoch  22/60  D 1.068  G 1.739  t=30s
+  stage 1 epoch  23/60  D 1.066  G 2.494  t=31s
+  stage 1 epoch  24/60  D 0.875  G 2.269  t=33s
+  stage 1 epoch  25/60  D 1.049  G 2.509  t=34s
+  stage 1 epoch  26/60  D 1.030  G 2.034  t=35s
+  stage 1 epoch  27/60  D 1.035  G 2.275  t=37s
+  stage 1 epoch  28/60  D 1.230  G 1.538  t=38s
+  stage 1 epoch  29/60  D 1.031  G 1.622  t=39s
+  stage 1 epoch  30/60  D 0.944  G 2.244  t=41s  FID 215.06  div 0.5401
+  stage 1 epoch  31/60  D 1.033  G 1.919  t=42s
+  stage 1 epoch  32/60  D 1.134  G 1.713  t=44s
+  stage 1 epoch  33/60  D 1.142  G 1.277  t=45s
+  stage 1 epoch  34/60  D 0.982  G 1.843  t=47s
+  stage 1 epoch  35/60  D 0.964  G 2.593  t=48s
+  stage 1 epoch  36/60  D 0.930  G 1.587  t=49s
+  stage 1 epoch  37/60  D 0.927  G 1.998  t=51s
+  stage 1 epoch  38/60  D 1.011  G 2.071  t=52s
+  stage 1 epoch  39/60  D 0.944  G 2.742  t=54s
+  stage 1 epoch  40/60  D 0.976  G 2.299  t=55s
+  stage 1 epoch  41/60  D 0.877  G 2.846  t=56s
+  stage 1 epoch  42/60  D 1.062  G 1.570  t=58s
+  stage 1 epoch  43/60  D 0.999  G 2.375  t=59s
+  stage 1 epoch  44/60  D 0.916  G 2.332  t=60s
+  stage 1 epoch  45/60  D 0.955  G 2.131  t=62s  FID 208.76  div 0.5385
+  stage 1 epoch  46/60  D 0.915  G 2.075  t=63s
+  stage 1 epoch  47/60  D 0.869  G 3.119  t=64s
+  stage 1 epoch  48/60  D 0.954  G 2.523  t=66s
+  stage 1 epoch  49/60  D 0.858  G 2.471  t=67s
+  stage 1 epoch  50/60  D 0.821  G 2.114  t=69s
+  stage 1 epoch  51/60  D 1.062  G 2.631  t=70s
+  stage 1 epoch  52/60  D 1.068  G 2.647  t=71s
+  stage 1 epoch  53/60  D 0.832  G 2.389  t=73s
+  stage 1 epoch  54/60  D 1.067  G 2.129  t=74s
+  stage 1 epoch  55/60  D 0.996  G 1.636  t=75s
+  stage 1 epoch  56/60  D 0.979  G 2.342  t=77s
+  stage 1 epoch  57/60  D 0.978  G 2.382  t=78s
+  stage 1 epoch  58/60  D 0.927  G 2.047  t=79s
+  stage 1 epoch  59/60  D 1.065  G 1.534  t=81s
+  stage 1 epoch  60/60  D 0.897  G 2.226  t=82s  FID 219.25  div 0.5586
+    seed 0: {'seed': 0, 'scratch_best_fid': 218.77, 'scratch_seconds_to_best': 79.9, 'scratch_total_seconds': 79.9, 'finetune_fid_before_training': 207.07, 'finetune_best_fid': 205.78, 'finetune_seconds_to_scratch_best': 0.0, 'scratch_seconds_to_finetune_start_fid': None, 'saving_excl_pretraining_pct': 100.0, 'saving_incl_pretraining_pct': -76.0, 'new_tasks_for_60pct_saving_incl_pretraining': 5}
+    seed 1: {'seed': 1, 'scratch_best_fid': 218.1, 'scratch_seconds_to_best': 56.2, 'scratch_total_seconds': 75.9, 'finetune_fid_before_training': 207.07, 'finetune_best_fid': 207.07, 'finetune_seconds_to_scratch_best': 0.0, 'scratch_seconds_to_finetune_start_fid': None, 'saving_excl_pretraining_pct': 100.0, 'saving_incl_pretraining_pct': -150.2, 'new_tasks_for_60pct_saving_incl_pretraining': 7}
+figures saved to assets/
+
+Done in 1537s (wall clock). Results in results/results.json
+
+[added after the run, same code now in run_all.py step B, recomputed from runs/source.pt]
+CLIP score of generated images: own captions | shuffled captions
+stage1_upsampled 23.06 21.45
+stage1+stage2 20.6 19.56

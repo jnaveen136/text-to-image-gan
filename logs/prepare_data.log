@@ -1,0 +1,14 @@
+[1/3] downloading + resizing images to 32x32 ...
+Retrying in 1s [Retry 1/5].
+Retrying in 1s [Retry 1/5].
+Retrying in 1s [Retry 1/5].
+Retrying in 1s [Retry 1/5].
+      (8189, 3, 32, 32) images, 3 captions each (116s)
+[2/3] encoding captions with the frozen CLIP text encoder ...
+      24567 captions -> (8189, 3, 512) (269s)
+[3/3] leakage-free splits ...
+      target_train   1104 images
+      target_test     275 images
+      source_train   5452 images
+      source_test    1358 images
+saved data/flowers32.pt in 269s

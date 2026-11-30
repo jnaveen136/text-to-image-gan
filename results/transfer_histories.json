@@ -1,0 +1,150 @@
+{
+ "scratch_s0": [
+  {
+   "epoch": 0,
+   "train_s": 0.0,
+   "fid": 512.35,
+   "diversity": 0.0154,
+   "collapse_alarm": true
+  },
+  {
+   "epoch": 15,
+   "train_s": 18.0,
+   "fid": 292.43,
+   "diversity": 0.4042,
+   "collapse_alarm": false
+  },
+  {
+   "epoch": 30,
+   "train_s": 37.5,
+   "fid": 244.61,
+   "diversity": 0.4826,
+   "collapse_alarm": false
+  },
+  {
+   "epoch": 45,
+   "train_s": 58.8,
+   "fid": 222.14,
+   "diversity": 0.4932,
+   "collapse_alarm": false
+  },
+  {
+   "epoch": 60,
+   "train_s": 79.9,
+   "fid": 218.77,
+   "diversity": 0.5062,
+   "collapse_alarm": false
+  }
+ ],
+ "finetune_s0": [
+  {
+   "epoch": 0,
+   "train_s": 0.0,
+   "fid": 207.07,
+   "diversity": 0.5186,
+   "collapse_alarm": false
+  },
+  {
+   "epoch": 15,
+   "train_s": 20.1,
+   "fid": 225.46,
+   "diversity": 0.5009,
+   "collapse_alarm": false
+  },
+  {
+   "epoch": 30,
+   "train_s": 40.2,
+   "fid": 215.84,
+   "diversity": 0.5506,
+   "collapse_alarm": false
+  },
+  {
+   "epoch": 45,
+   "train_s": 59.8,
+   "fid": 213.26,
+   "diversity": 0.5254,
+   "collapse_alarm": false
+  },
+  {
+   "epoch": 60,
+   "train_s": 78.5,
+   "fid": 205.78,
+   "diversity": 0.5534,
+   "collapse_alarm": false
+  }
+ ],
+ "scratch_s1": [
+  {
+   "epoch": 0,
+   "train_s": 0.0,
+   "fid": 513.49,
+   "diversity": 0.0153,
+   "collapse_alarm": true
+  },
+  {
+   "epoch": 15,
+   "train_s": 18.3,
+   "fid": 312.16,
+   "diversity": 0.4719,
+   "collapse_alarm": false
+  },
+  {
+   "epoch": 30,
+   "train_s": 36.4,
+   "fid": 266.19,
+   "diversity": 0.4711,
+   "collapse_alarm": false
+  },
+  {
+   "epoch": 45,
+   "train_s": 56.2,
+   "fid": 218.1,
+   "diversity": 0.4929,
+   "collapse_alarm": false
+  },
+  {
+   "epoch": 60,
+   "train_s": 75.9,
+   "fid": 243.44,
+   "diversity": 0.5261,
+   "collapse_alarm": false
+  }
+ ],
+ "finetune_s1": [
+  {
+   "epoch": 0,
+   "train_s": 0.0,
+   "fid": 207.07,
+   "diversity": 0.5186,
+   "collapse_alarm": false
+  },
+  {
+   "epoch": 15,
+   "train_s": 20.2,
+   "fid": 209.48,
+   "diversity": 0.4919,
+   "collapse_alarm": false
+  },
+  {
+   "epoch": 30,
+   "train_s": 40.8,
+   "fid": 215.06,
+   "diversity": 0.5401,
+   "collapse_alarm": false
+  },
+  {
+   "epoch": 45,
+   "train_s": 61.7,
+   "fid": 208.76,
+   "diversity": 0.5385,
+   "collapse_alarm": false
+  },
+  {
+   "epoch": 60,
+   "train_s": 81.8,
+   "fid": 219.25,
+   "diversity": 0.5586,
+   "collapse_alarm": false
+  }
+ ]
+}

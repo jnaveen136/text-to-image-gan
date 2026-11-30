@@ -1,0 +1,6 @@
+epoch,train_s,fid,diversity,collapse_alarm
+0,0.0,207.07,0.5186,False
+15,20.1,225.46,0.5009,False
+30,40.2,215.84,0.5506,False
+45,59.8,213.26,0.5254,False
+60,78.5,205.78,0.5534,False
