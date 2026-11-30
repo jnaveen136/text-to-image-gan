@@ -1,24 +1,18 @@
-# data + training artifacts (regenerate with precompute.py / train.py)
+# data and trained weights (regenerate with prepare_data.py / run_all.py)
 data/
-outputs/**
-!outputs/**/
-!outputs/**/metrics.csv
-!outputs/transfer/summary.json
+runs/
+results_smoke/
 *.pt
-*.tgz
-*.mat
+sample.png
 
 # python
 __pycache__/
 *.pyc
 .venv/
 venv/
-.ipynb_checkpoints/
 
 # os
 .DS_Store
 
 # personal study notes (not part of the project)
 study-notes/
-
-# logs of local runs live in logs/ (committed); fid cache is regenerated

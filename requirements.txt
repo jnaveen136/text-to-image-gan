@@ -1,20 +1,10 @@
-# Core
 torch>=2.0
 torchvision>=0.15
 numpy
-scipy            # FID helpers, Oxford .mat labels
-pyyaml
-pillow
-pandas           # reading the Hugging Face caption parquet
+pandas            # reads the caption table of the Hugging Face mirror
 pyarrow
-matplotlib       # result plots / figures
-
-# Text encoder (frozen CLIP) + dataset download
-transformers>=4.30,<5
-huggingface_hub
-
-# Evaluation: Inception-v3 weights used for FID / KID
-pytorch-fid
-
-# Interactive demo (scripts/app_gradio.py)
-gradio>=4.0
+pillow
+matplotlib        # figures
+transformers>=4.30,<5   # frozen CLIP text encoder (+ CLIP score)
+huggingface_hub   # dataset download
+pytorch-fid       # Inception-v3 weights for FID
