@@ -77,11 +77,13 @@ def main():
     log("\n[B] held-out source evaluation (FID / diversity / CLIP score) ...")
     ev = Evaluator(split["source_test"])
     comp = {}
+    shuffled = ev.text[torch.randperm(len(ev.text), generator=torch.Generator().manual_seed(0))]
     for name, s in {"stage1_upsampled": T.stage1_sampler(src["G1"]),
                     "stage1+stage2": T.pipeline_sampler(src["G1"], src["G2"])}.items():
-        comp[name] = {**ev(s), "clip_score": clip_score(ev.generate(s), ev.text)}
+        fake = ev.generate(s)
+        comp[name] = {**ev(s), "clip_score": clip_score(fake, ev.text),
+                      "clip_score_shuffled_captions": clip_score(fake, shuffled)}   # text-alignment check
         log(f"    {name:17s} {comp[name]}")
-    shuffled = ev.text[torch.randperm(len(ev.text), generator=torch.Generator().manual_seed(0))]
     comp["real_own_captions_clip"] = clip_score(split["source_test"]["img32"], ev.text)
     comp["real_shuffled_captions_clip"] = clip_score(split["source_test"]["img32"], shuffled)
     comp["real_diversity"] = round(ev.real_div, 4)
